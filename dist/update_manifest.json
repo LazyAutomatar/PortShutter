@@ -1,0 +1,13 @@
+﻿{
+    "version":  "2.0.0",
+    "tag":  "v2.0.0",
+    "title":  "PortShutter 2.0.0",
+    "releaseUrl":  "https://github.com/LazyAutomatar/PortShutter/releases/tag/v2.0.0",
+    "downloadUrl":  "https://github.com/LazyAutomatar/PortShutter/releases/download/v2.0.0/PortShutter_Setup.exe",
+    "assetName":  "PortShutter_Setup.exe",
+    "windowsSigning":  "unsigned",
+    "releaseNotes":  "### Added\n- Cross-platform Halvonia desktop experience with synchronized Light, Dark, and System theme switching, custom titlebar, and automatic high-DPI scaling (`Ctrl` + `+` / `-` / `0`).\n- Portable AES-256-GCM + PBKDF2-SHA256 (600,000 iterations) encrypted credential vault with quick session presets and multi-credential failover.\n- Multi-dialect CDP and LLDP recursive discovery supporting CIDR subnets, IP ranges, optional subnet filters, access point gating, and strict exclusion of IP phones and endpoints.\n- Hardened in-app auto-updater with startup background update checks, clickable titlebar update pill, HTTPS origin lock, mandatory SHA-256 verification, and unattended Windows installer upgrades.\n- 4-card About \u0026 System view featuring embedded offline release history, support links, and Buy Me a Coffee support CTA.\n- Offline recorded-capture replay, CSV import/export, and durable per-port rollback journals.\n\n### Security \u0026 Safety\n- Enforces 6-point port eligibility gate (`admin up`, `oper down`, unprotected, neighbor evidence present, TDR cable length `\u003e= 2m`, physical Ethernet interface).\n- Blocks all shutdown actions automatically when both CDP and LLDP return disabled or prompt-only output.\n- Writes durable JSON action journals and companion `.rollback.cfg` scripts before any device configuration change is attempted.\n- Device sessions are SSH-only. Login handling fails closed on rejected or expiring passwords, answers welcome prompts, and requires privileged EXEC before any command runs.\n- Neighbor discovery only crawls devices that advertise switch/router capabilities or a recognised network OS; phones, hosts, and neighbors without positive infrastructure evidence are never contacted.\n- Credential vault rejects tampered or foreign vault files, refuses to overwrite changes made in another session, and writes each save atomically.\n- Shared diagnostic text redacts passwords, enable secrets, SNMP communities and SNMPv3 keys, TACACS+/RADIUS keys, tokens, and private-key blocks.",
+    "publishedAt":  "2026-12-10T19:23:26.2839871Z",
+    "sha256":  "80ce31bb5da28b8ea1cf50a80cf910dfcad551e64f266af5c7a23d65c33a5089",
+    "sizeBytes":  46734906
+}
