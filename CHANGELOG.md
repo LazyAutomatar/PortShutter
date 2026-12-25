@@ -2,6 +2,24 @@
 
 All notable changes to PortShutter are documented here.
 
+## [2.1.0] - 2026-12-25
+
+A tidier window and the first Linux version. The safety checks and audit results are the same as in 2.0.0.
+
+### Added
+- Linux packages for x64 and ARM64. `./install.sh` installs for your own user under `~/.local` and needs no `sudo`. Run it from a newer package to update.
+- Linux: `./uninstall.sh` removes the app and keeps your saved credentials and logs.
+
+### Changed
+- New logo.
+- The menu button moved into the title bar. Pages no longer leave an empty strip beside it, also in a small window.
+- Audit & Shutdown: port states and assessments are no longer cut off at the default window size, and **Audit Devices** stays visible in a short window.
+- The audit prepares its text patterns once instead of again for every line and port.
+
+### Good to know
+- The Windows files of this version are not signed, so Windows may show a warning the first time you start them. Compare the SHA-256 with `update_manifest.json` before you continue.
+- On Linux, **Check for Updates** tells you about a new version, but you download and install the package yourself.
+
 ## [2.0.0] - 2026-12-06
 
 ### Added

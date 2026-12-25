@@ -2,8 +2,8 @@
 
 # PortShutter
 
-[![Version](https://img.shields.io/badge/version-2.0.0-0078D4.svg)](CHANGELOG.md)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555.svg)](#downloads)
+[![Version](https://img.shields.io/badge/version-2.1.0-0078D4.svg)](CHANGELOG.md)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-555555.svg)](#downloads)
 [![Runtime](https://img.shields.io/badge/.NET-10.0-512BD4.svg)](https://dotnet.microsoft.com/)
 [![License](https://img.shields.io/badge/license-Freeware%20EULA-brightgreen.svg)](EULA.txt)
 [![Developer](https://img.shields.io/badge/developer-Yash%20Nalawde-blue.svg)](#support-and-license)
@@ -16,15 +16,14 @@ Audit Cisco access switches over read-only SSH or recorded offline captures to i
 
 ![PortShutter Audit Workspace in Dark theme showing target switch inputs, protection filters, and port eligibility grid](assets/screenshots/audit-dark.png)
 
-*PortShutter Audit Workspace in v2.0.0 using synthetic fixture data. Every port begins unselected; only non-protected, administratively enabled down ports with confirmed neighbor coverage and TDR cable length `>= 2m` become review candidates.*
+*PortShutter Audit Workspace in v2.1.0 with invented data. Every port begins unselected; here Gi1/0/1 was ticked for review. Only non-protected, administratively enabled down ports with confirmed neighbor coverage and TDR cable length `>= 2m` become review candidates.*
 
 > [!NOTE]
-> **What's New in v2.0.0** (6 December 2026)
-> - **Fluent Desktop Experience**: Synchronized Light, Dark, and System Default themes, high-DPI display auto-scaling (<kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd>), and responsive navigation.
-> - **Portable AES-256-GCM Credential Vault**: Store reusable SSH and enable-secret presets encrypted locally with PBKDF2-SHA256 (600,000 iterations) and automatic credential failover.
-> - **Hardened Multi-Dialect Discovery**: Recursive CDP and LLDP neighbor traversal with CIDR/range expansion, optional subnet filters, access point gating, and strict exclusion of IP phones and endpoints.
-> - **Startup Auto-Update Check & Silent Upgrades**: A background release check shows a titlebar update pill when a newer build is published, then verifies the HTTPS origin and SHA-256 checksum before upgrading.
-> - **SSH-Only Device Sessions**: Every audit, re-check, shutdown, and rollback runs over SSH with fail-closed login handling and privileged EXEC verification. Telnet is never used.
+> **What's new in v2.1.0** (25 December 2026)
+> - **New: a Linux version.** Version 2.0.0 was for Windows only. Now there are packages for Linux x64 and ARM64 that install with one command and without root. See [Install on Linux](#install-on-linux).
+> - **Tidier window.** The menu button sits in the title bar, so pages no longer leave an empty strip beside it. The port table fits the default window, and **Audit Devices** stays visible in a short one.
+> - **New logo** in the window, the menu and the installer.
+> - The safety checks and audit results are the same as in 2.0.0.
 >
 > See [CHANGELOG.md](CHANGELOG.md) for the complete release history.
 
@@ -60,10 +59,11 @@ Audit Cisco access switches over read-only SSH or recorded offline captures to i
 
 Select the self-contained package for the workstation **running the audits**. Everything needed to run the app is included—no extra runtime installation is required. Target switches only need to be reachable over SSH (TCP 22) with an account that can run `show` commands and, for changes, privileged EXEC. Recorded JSON captures can be replayed fully offline.
 
-| Platform | Architecture | Package (v2.0.0) | How to Start |
+| Platform | Architecture | Package (v2.1.0) | How to Start |
 | --- | --- | --- | --- |
-| **Windows** | x64 (Installer) | [PortShutter_Setup.exe](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.0.0/PortShutter_Setup.exe) | Run the setup wizard and launch **PortShutter** from the Start menu. |
-| **Windows** | x64 (Portable) | [PortShutter-win-x64.zip](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.0.0/PortShutter-win-x64.zip) · [PortShutter.exe](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.0.0/PortShutter.exe) | Extract the ZIP or run `PortShutter.exe` directly. |
+| **Windows** | x64 (Installer) | [PortShutter_Setup.exe](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.1.0/PortShutter_Setup.exe) | Run the setup wizard and launch **PortShutter** from the Start menu. |
+| **Windows** | x64 (Portable) | [PortShutter-win-x64.zip](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.1.0/PortShutter-win-x64.zip) · [PortShutter.exe](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.1.0/PortShutter.exe) | Extract the ZIP or run `PortShutter.exe` directly. |
+| **Linux** | x64 / ARM64 | [linux-x64.tar.gz](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.1.0/PortShutter-linux-x64.tar.gz) · [linux-arm64.tar.gz](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.1.0/PortShutter-linux-arm64.tar.gz) | Extract and run `./install.sh`. No root needed, see [Install on Linux](#install-on-linux). |
 
 > [!TIP]
 > **Display Scaling & Theme Shortcuts:** PortShutter automatically adapts to high-DPI laptop displays (125% / 150% / 175%). Use <kbd>Ctrl</kbd> + <kbd>+</kbd>, <kbd>Ctrl</kbd> + <kbd>-</kbd>, or <kbd>Ctrl</kbd> + <kbd>0</kbd> (or the titlebar zoom pill) to adjust scale on the fly. Open **About & System** to verify your installed build and SHA-256-verified release channel.
@@ -71,13 +71,32 @@ Select the self-contained package for the workstation **running the audits**. Ev
 <details>
 <summary>Verify Windows installer integrity (SHA-256)</summary>
 
-Compare the installer hash against the `sha256` field published in [update_manifest.json](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.0.0/update_manifest.json):
+The Windows files of this version are not signed, so Windows may show a warning the first time you start them.
+
+Compare the installer hash against the `sha256` field published in [update_manifest.json](https://github.com/LazyAutomatar/PortShutter/releases/download/v2.1.0/update_manifest.json):
 
 ```powershell
 Get-FileHash .\PortShutter_Setup.exe -Algorithm SHA256
 ```
 
 </details>
+
+### Install on Linux
+
+1. Download `PortShutter-linux-x64.tar.gz` from the table above. For an ARM computer, take `PortShutter-linux-arm64.tar.gz` and use `linux-arm64` below.
+2. Extract it and run the installer. It installs for your own user under `~/.local`, so you do not need `sudo`:
+   ```bash
+   tar -xzf PortShutter-linux-x64.tar.gz
+   cd linux-x64
+   ./install.sh
+   ```
+3. Start **PortShutter** from your applications menu, or run `portshutter`. If the command is not found, `~/.local/bin` is not in your `PATH`: run `~/.local/bin/portshutter`.
+
+**Update:** extract the newer package and run its `./install.sh`. Your saved credentials and logs stay.
+
+**Uninstall:** run `~/.local/share/portshutter-app/uninstall.sh`. Your data stays in `~/.config/PortShutter`.
+
+**For all users:** run `sudo ./install.sh --system`. It installs to `/opt/portshutter`.
 
 <a id="quickstart"></a>
 
@@ -161,7 +180,7 @@ Open **Saved Credentials** to create or unlock a portable local vault (`<AppData
 
 ## Review Changes Before Upgrading
 
-Open **About & System → Release Changelog & History** to read installed release notes offline. Choose **Check for Updates** to see the latest published version and its notes. On Windows, **Download & Install** fetches the installer from the official release page only, verifies its SHA-256 checksum and executable header, then closes PortShutter, upgrades silently, and relaunches it.
+Open **About & System → Release Changelog & History** to read installed release notes offline. Choose **Check for Updates** to see the latest published version and its notes. On Windows, **Download & Install** fetches the installer from the official release page only, verifies its SHA-256 checksum and executable header, then closes PortShutter, upgrades silently, and relaunches it. On Linux, download the newer package from the release page and run its `./install.sh`.
 
 <a id="system-requirements"></a>
 
@@ -169,7 +188,7 @@ Open **About & System → Release Changelog & History** to read installed releas
 
 | Component | Requirement |
 | --- | --- |
-| Workstation OS | Windows 10/11 x64 |
+| Workstation OS | Windows 10/11 x64, or a 64-bit Linux desktop (x64 or ARM64) |
 | Runtime | None — packages are self-contained |
 | Display | 1280 × 720 or larger; 100%–175% display scaling is detected automatically |
 | Switches | Cisco Catalyst IOS / IOS-XE access switches reachable over SSH (TCP 22) |
