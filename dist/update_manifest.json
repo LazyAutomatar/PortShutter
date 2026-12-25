@@ -1,13 +1,13 @@
-﻿{
-    "version":  "2.0.0",
-    "tag":  "v2.0.0",
-    "title":  "PortShutter 2.0.0",
-    "releaseUrl":  "https://github.com/LazyAutomatar/PortShutter/releases/tag/v2.0.0",
-    "downloadUrl":  "https://github.com/LazyAutomatar/PortShutter/releases/download/v2.0.0/PortShutter_Setup.exe",
-    "assetName":  "PortShutter_Setup.exe",
-    "windowsSigning":  "unsigned",
-    "releaseNotes":  "### Added\n- Cross-platform Halvonia desktop experience with synchronized Light, Dark, and System theme switching, custom titlebar, and automatic high-DPI scaling (`Ctrl` + `+` / `-` / `0`).\n- Portable AES-256-GCM + PBKDF2-SHA256 (600,000 iterations) encrypted credential vault with quick session presets and multi-credential failover.\n- Multi-dialect CDP and LLDP recursive discovery supporting CIDR subnets, IP ranges, optional subnet filters, access point gating, and strict exclusion of IP phones and endpoints.\n- Hardened in-app auto-updater with startup background update checks, clickable titlebar update pill, HTTPS origin lock, mandatory SHA-256 verification, and unattended Windows installer upgrades.\n- 4-card About \u0026 System view featuring embedded offline release history, support links, and Buy Me a Coffee support CTA.\n- Offline recorded-capture replay, CSV import/export, and durable per-port rollback journals.\n\n### Security \u0026 Safety\n- Enforces 6-point port eligibility gate (`admin up`, `oper down`, unprotected, neighbor evidence present, TDR cable length `\u003e= 2m`, physical Ethernet interface).\n- Blocks all shutdown actions automatically when both CDP and LLDP return disabled or prompt-only output.\n- Writes durable JSON action journals and companion `.rollback.cfg` scripts before any device configuration change is attempted.\n- Device sessions are SSH-only. Login handling fails closed on rejected or expiring passwords, answers welcome prompts, and requires privileged EXEC before any command runs.\n- Neighbor discovery only crawls devices that advertise switch/router capabilities or a recognised network OS; phones, hosts, and neighbors without positive infrastructure evidence are never contacted.\n- Credential vault rejects tampered or foreign vault files, refuses to overwrite changes made in another session, and writes each save atomically.\n- Shared diagnostic text redacts passwords, enable secrets, SNMP communities and SNMPv3 keys, TACACS+/RADIUS keys, tokens, and private-key blocks.",
-    "publishedAt":  "2026-12-10T19:23:26.2839871Z",
-    "sha256":  "80ce31bb5da28b8ea1cf50a80cf910dfcad551e64f266af5c7a23d65c33a5089",
-    "sizeBytes":  46734906
+{
+  "version": "2.1.0",
+  "tag": "v2.1.0",
+  "title": "PortShutter 2.1.0",
+  "releaseUrl": "https://github.com/LazyAutomatar/PortShutter/releases/tag/v2.1.0",
+  "downloadUrl": "https://github.com/LazyAutomatar/PortShutter/releases/download/v2.1.0/PortShutter_Setup.exe",
+  "assetName": "PortShutter_Setup.exe",
+  "windowsSigning": "unsigned",
+  "releaseNotes": "A tidier window and the first Linux version. The safety checks and audit results are the same as in 2.0.0.\n\n### Added\n- Linux packages for x64 and ARM64. `./install.sh` installs for your own user under `~/.local` and needs no `sudo`. Run it from a newer package to update.\n- Linux: `./uninstall.sh` removes the app and keeps your saved credentials and logs.\n\n### Changed\n- New logo.\n- The menu button moved into the title bar. Pages no longer leave an empty strip beside it, also in a small window.\n- Audit & Shutdown: port states and assessments are no longer cut off at the default window size, and **Audit Devices** stays visible in a short window.\n- The audit prepares its text patterns once instead of again for every line and port.\n\n### Good to know\n- The Windows files of this version are not signed, so Windows may show a warning the first time you start them. Compare the SHA-256 with `update_manifest.json` before you continue.\n- On Linux, **Check for Updates** tells you about a new version, but you download and install the package yourself.",
+  "publishedAt": "2026-12-25T07:58:14.3119666Z",
+  "sha256": "1d41b0fad8225a54d3577d866595c6a04a21757c87575870a6f0e037ee145268",
+  "sizeBytes": 47245531
 }
